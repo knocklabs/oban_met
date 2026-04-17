@@ -105,10 +105,10 @@ defmodule Oban.Met.Reporter do
 
   # Scheduling
 
-  defp schedule_checks(state) do
+  defp schedule_checks(%State{} = state) do
     timer = Process.send_after(self(), :checkpoint, state.check_interval)
 
-    %State{state | check_timer: timer}
+    %{state | check_timer: timer}
   end
 
   # Checking
@@ -133,7 +133,7 @@ defmodule Oban.Met.Reporter do
       RETURN plan->0->'Plan'->'Plan Rows';
     END;
     $func$
-    LANGUAGE plpgsql 
+    LANGUAGE plpgsql
     """
 
     Repo.query!(conf, query, [])
