@@ -15,12 +15,6 @@ defmodule Oban.Met.MixProject do
       docs: docs(),
       aliases: aliases(),
       package: package(),
-      preferred_cli_env: [
-        "ecto.gen.migration": :test,
-        "test.ci": :test,
-        "test.reset": :test,
-        "test.setup": :test
-      ],
 
       # Description
       name: "Oban Met",
@@ -32,6 +26,17 @@ defmodule Oban.Met.MixProject do
         plt_add_apps: [:ex_unit],
         plt_core_path: "_build/#{Mix.env()}",
         flags: [:error_handling, :underspecs]
+      ]
+    ]
+  end
+
+  def cli do
+    [
+      preferred_envs: [
+        "ecto.gen.migration": :test,
+        "test.ci": :test,
+        "test.reset": :test,
+        "test.setup": :test
       ]
     ]
   end
@@ -88,8 +93,8 @@ defmodule Oban.Met.MixProject do
       {:credo, "~> 1.7", only: [:test, :dev], runtime: false},
       {:dialyxir, "~> 1.3", only: [:test, :dev], runtime: false},
       {:ex_doc, "~> 0.21", only: :dev, runtime: false},
-      {:makeup_diff, "~> 0.1", only: :dev, runtime: false},
-      {:lys_publish, "~> 0.1", only: :dev, path: "../lys_publish", optional: true, runtime: false}
+      {:makeup_diff, "~> 0.1", only: :dev, runtime: false}
+      # {:lys_publish, "~> 0.1", only: :dev, path: "../lys_publish", optional: true, runtime: false}
     ]
   end
 
