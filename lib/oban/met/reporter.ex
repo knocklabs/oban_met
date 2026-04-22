@@ -109,8 +109,8 @@ defmodule Oban.Met.Reporter do
     end
   end
 
-  defp schedule_checkpoint(state) do
-    %State{state | timer: Process.send_after(self(), :checkpoint, state.interval)}
+  defp schedule_checkpoint(%State{} = state) do
+    %{state | timer: Process.send_after(self(), :checkpoint, state.interval)}
   end
 
   defp checks(state) do

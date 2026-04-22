@@ -88,7 +88,7 @@ defmodule Oban.Met.MixProject do
       {:oban, "~> 2.15"},
       {:telemetry, "~> 1.1"},
       {:postgrex, "~> 0.17", only: [:test, :dev]},
-      {:stream_data, "~> 0.6", only: [:test, :dev]},
+      {:stream_data, "~> 1.0", only: [:test, :dev]},
       {:benchee, "~> 1.0", only: [:test, :dev], runtime: false},
       {:credo, "~> 1.7", only: [:test, :dev], runtime: false},
       {:dialyxir, "~> 1.3", only: [:test, :dev], runtime: false},
